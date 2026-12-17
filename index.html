@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive dashboard with real-time search and filters, built with vanilla JavaScript.">
+  <title>Interactive Data Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div><p class="eyebrow">VANILLA JS PROJECT</p><h1>Team Dashboard</h1><p class="subtitle">Explore and filter team performance data.</p></div>
+      <div class="live-label"><span></span> Live filtering</div>
+    </header>
+
+    <section class="stats" aria-label="Dashboard summary">
+      <article class="stat-card"><p>Total team members</p><strong id="totalCount">0</strong><small>Across all departments</small></article>
+      <article class="stat-card"><p>Active members</p><strong id="activeCount">0</strong><small>Currently active</small></article>
+      <article class="stat-card"><p>Average performance</p><strong id="averageScore">0%</strong><small>Team average score</small></article>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading"><div><h2>Team members</h2><p>Search by name or role, then filter the results.</p></div><button id="resetBtn" class="reset-btn">Reset filters</button></div>
+      <div class="filters">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search name or role..." aria-label="Search name or role"></label>
+        <label>Department
+          <select id="departmentFilter"><option value="all">All departments</option><option>Development</option><option>Design</option><option>Marketing</option><option>Analytics</option></select>
+        </label>
+        <label>Status
+          <select id="statusFilter"><option value="all">All statuses</option><option value="Active">Active</option><option value="On Leave">On Leave</option></select>
+        </label>
+        <label>Sort by
+          <select id="sortFilter"><option value="name">Name (A–Z)</option><option value="score-high">Performance (high-low)</option><option value="score-low">Performance (low-high)</option></select>
+        </label>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>TEAM MEMBER</th><th>DEPARTMENT</th><th>ROLE</th><th>STATUS</th><th>PERFORMANCE</th></tr></thead>
+          <tbody id="memberRows"></tbody>
+        </table>
+        <div id="emptyState" class="empty" hidden>No team members match your filters. Try changing your search.</div>
+      </div>
+      <div class="table-footer"><span id="resultCount">Showing 0 members</span><span>Data updates automatically</span></div>
+    </section>
+    <footer>Built with HTML, CSS &amp; Vanilla JavaScript · No external libraries</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
